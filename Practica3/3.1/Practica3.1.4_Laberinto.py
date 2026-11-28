@@ -1,57 +1,46 @@
-"""
-Coloreado de grafos (estrategia voraz)
+def laberinto(L):
+    """
+    Codificación: secuencia de casillas (fila, col) desde (0,0) hasta (n-1,m-1).
+    Valor = nº de movimientos = len(camino) - 1.
+    Criterio voraz: desde la casilla actual, ir a la vecina accesible NO visitada
+    más cercana a la meta (distancia Manhattan). Sin volver atrás.
 
-Codificación: vector de longitud n donde colores[v] es el color (0, 1, 2...)
-del vértice v, numerados según las filas/columnas de la matriz de adyacencia.
-El valor es el número de colores usados.
+    ¿Siempre encuentra solución? No: puede meterse en un callejón sin salida
+    aunque exista camino (ver main).
+    ¿Siempre óptimo? No: puede dar rodeos aunque llegue.
+    """
+    n, m = len(L), len(L[0])
+    meta = (n - 1, m - 1)
+    if L[0][0] == 0 or L[n - 1][m - 1] == 0:
+        return None
+    visitada = [[False] * m for x in range(n)]
+    actual = (0, 0)
+    visitada[0][0] = True
+    camino = [actual]
+    while actual != meta:
+        f, c = actual
+        mejor = None
+        mejor_d = None
+        for df, dc in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+            nf, nc = f + df, c + dc
+            if 0 <= nf < n and 0 <= nc < m and L[nf][nc] == 1 and not visitada[nf][nc]:
+                d = abs(meta[0] - nf) + abs(meta[1] - nc)
+                if mejor is None or d < mejor_d:
+                    mejor, mejor_d = (nf, nc), d
+        if mejor is None:
+            return None            # atascado
+        visitada[mejor[0]][mejor[1]] = True
+        camino.append(mejor)
+        actual = mejor
+    return len(camino) - 1, camino
 
-Criterio voraz: recorrer los vértices en orden y asignar a cada uno el
-color más pequeño que no tenga ningún vecino ya coloreado.
-
-¿Encuentra siempre solución? Sí. Un vértice tiene como mucho (grado) vecinos
-coloreados, así que siempre hay un color libre entre los primeros grado+1.
-
-¿Es siempre óptimo? No. Contraejemplo: camino 0-3-2-1 (edges 0-3, 3-2, 2-1).
-Es bipartito, así que bastan 2 colores, pero el voraz en orden 0,1,2,3
-da [0, 0, 1, 2], es decir, 3 colores.
-"""
-
-
-def colorear(A):
-    n = len(A)
-    if n == 0:
-        return 0, []
-
-    colores = [-1] * n               # -1 = todavía sin color
-
-    for v in range(n):
-        # colores prohibidos: los de los vecinos ya coloreados
-        prohibidos = []
-        for u in range(n):
-            if A[v][u] == 1 and colores[u] != -1:
-                prohibidos.append(colores[u])
-
-        # el color más pequeño que no esté prohibido
-        c = 0
-        while c in prohibidos:
-            c += 1
-        colores[v] = c
-
-    return max(colores) + 1, colores
 
 
 if __name__ == "__main__":
-    # Contraejemplo: camino 0-3-2-1
-    A = [[0, 0, 0, 1],
-         [0, 0, 1, 0],
-         [0, 1, 0, 1],
-         [1, 0, 1, 0]]
-    print(colorear(A))               # (3, [0, 0, 1, 2]), el óptimo es 2
 
-    # Triángulo: necesita 3 colores
-    T = [[0, 1, 1],
-         [1, 0, 1],
-         [1, 1, 0]]
-    print(colorear(T))               # (3, [0, 1, 2])
-
-    print(colorear([]))              # (0, [])
+    print(laberinto([[1, 1], [0, 1]]))                    # (2, [(0,0),(0,1),(1,1)])
+    print(laberinto([[0, 1], [1, 1]]))                    # None
+    # atasca: el voraz baja a (1,0), que es callejón sin salida, aunque existe camino por la derecha
+    print(laberinto([[1, 1, 1],
+                     [1, 0, 1],
+                     [0, 0, 1]]))                         # None
