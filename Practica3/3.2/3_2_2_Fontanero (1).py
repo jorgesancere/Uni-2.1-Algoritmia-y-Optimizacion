@@ -1,26 +1,4 @@
-"""
-Práctica 3.2.2: Fontanero diligente (Vuelta atrás)
 
-Codificación de la solución:
-    Permutación de las tareas: lista de índices en el orden en que se atienden.
-    El valor devuelto es el tiempo medio de espera E (internamente se minimiza la
-    suma de esperas, que es equivalente). Sin tareas: (0, []). Siempre hay solución.
-
-Decisión en cada nivel k:
-    Qué tarea (de las no atendidas) se atiende en k-ésimo lugar.
-
-Podas:
-    - Factibilidad: no hace falta, cualquier permutación es válida.
-    - Cota: si la cota optimista no mejora la mejor solución conocida, se corta la rama.
-
-Cota optimista:
-    A las esperas ya acumuladas se suman las de las tareas que faltan atendidas de
-    menor a mayor tiempo, que es el mejor orden posible para ellas. Nunca supera
-    el óptimo.
-
-Cota pesimista (estrategia voraz):
-    Atender primero la tarea más corta. Devuelve (suma de esperas, orden).
-"""
 import numpy as np
 
 
@@ -128,3 +106,29 @@ if __name__ == '__main__':
     fontanero_backtracking(tiempos, True, False, True)
     print("Con cota y voraz:")
     fontanero_backtracking(tiempos, True, True, True)
+
+
+
+"""
+Práctica 3.2.2: Fontanero diligente (Vuelta atrás)
+
+Codificación de la solución:
+    Permutación de las tareas: lista de índices en el orden en que se atienden.
+    El valor devuelto es el tiempo medio de espera E (internamente se minimiza la
+    suma de esperas, que es equivalente). Sin tareas: (0, []). Siempre hay solución.
+
+Decisión en cada nivel k:
+    Qué tarea (de las no atendidas) se atiende en k-ésimo lugar.
+
+Podas:
+    - Factibilidad: no hace falta, cualquier permutación es válida.
+    - Cota: si la cota optimista no mejora la mejor solución conocida, se corta la rama.
+
+Cota optimista:
+    A las esperas ya acumuladas se suman las de las tareas que faltan atendidas de
+    menor a mayor tiempo, que es el mejor orden posible para ellas. Nunca supera
+    el óptimo.
+
+Cota pesimista (estrategia voraz):
+    Atender primero la tarea más corta. Devuelve (suma de esperas, orden).
+"""

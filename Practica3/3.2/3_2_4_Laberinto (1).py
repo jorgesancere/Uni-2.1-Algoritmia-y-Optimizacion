@@ -1,28 +1,4 @@
-"""
-Práctica 3.2.4: Laberinto con cuatro movimientos (Vuelta atrás)
 
-Codificación de la solución:
-    Lista de casillas (fila, columna) desde (0, 0) hasta (n-1, m-1).
-    El valor es el nº de movimientos (casillas - 1).
-    Si no hay camino (o inicio/meta son inaccesibles): (-1, None).
-
-Decisión en cada paso:
-    A qué casilla vecina (accesible y no visitada) moverse.
-
-Podas:
-    - Factibilidad: si la meta es inalcanzable desde la casilla actual (distancia infinita).
-    - Cota: movimientos hechos + cota optimista >= mejor camino conocido.
-
-Cota optimista:
-    Distancia REAL a la meta calculada con un recorrido en anchura (BFS) desde la meta
-    sin tener en cuenta las casillas visitadas. Permitir repetir casillas solo puede
-    acortar el camino, así que nunca supera el óptimo. Es mucho más ajustada que
-    la distancia Manhattan.
-
-Cota pesimista (estrategia voraz):
-    Desde la casilla actual, ir a la vecina accesible no visitada más cercana a la
-    meta (distancia Manhattan), sin volver atrás. Si se atasca devuelve (-1, None).
-"""
 import numpy as np
 
 # abajo, derecha, arriba, izquierda
@@ -195,3 +171,31 @@ if __name__ == '__main__':
     laberinto_backtracking(L, True, False, True)
     print("Con cota y voraz:")
     laberinto_backtracking(L, True, True, True)
+
+
+
+"""
+Práctica 3.2.4: Laberinto con cuatro movimientos (Vuelta atrás)
+
+Codificación de la solución:
+    Lista de casillas (fila, columna) desde (0, 0) hasta (n-1, m-1).
+    El valor es el nº de movimientos (casillas - 1).
+    Si no hay camino (o inicio/meta son inaccesibles): (-1, None).
+
+Decisión en cada paso:
+    A qué casilla vecina (accesible y no visitada) moverse.
+
+Podas:
+    - Factibilidad: si la meta es inalcanzable desde la casilla actual (distancia infinita).
+    - Cota: movimientos hechos + cota optimista >= mejor camino conocido.
+
+Cota optimista:
+    Distancia REAL a la meta calculada con un recorrido en anchura (BFS) desde la meta
+    sin tener en cuenta las casillas visitadas. Permitir repetir casillas solo puede
+    acortar el camino, así que nunca supera el óptimo. Es mucho más ajustada que
+    la distancia Manhattan.
+
+Cota pesimista (estrategia voraz):
+    Desde la casilla actual, ir a la vecina accesible no visitada más cercana a la
+    meta (distancia Manhattan), sin volver atrás. Si se atasca devuelve (-1, None).
+"""

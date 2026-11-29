@@ -1,29 +1,4 @@
-"""
-Práctica 3.2.5: Asignación de tareas (Vuelta atrás)
 
-Codificación de la solución:
-    Vector a donde a[i] es la tarea (desde 0) asignada al trabajador i.
-    El valor es el coste total. W (opcional): W[i][j] == 1 si el trabajador i puede
-    hacer la tarea j. Si no hay solución: (-1, None).
-
-Decisión en cada nivel i:
-    Qué tarea libre (y permitida) hace el trabajador i.
-
-Podas:
-    - Factibilidad: si un trabajador pendiente o una tarea libre se queda sin ninguna
-      opción, la cota optimista vale infinito y la rama se corta.
-    - Cota: coste actual + cota optimista >= mejor coste conocido.
-
-Cota optimista (se toma la mayor de dos cotas válidas):
-    - Por trabajadores: cada trabajador pendiente pagará como poco su tarea libre
-      más barata.
-    - Por tareas: cada tarea libre la hará algún trabajador pendiente, como poco
-      al mínimo coste.
-    Las dos permiten repetir elecciones, así que nunca superan el óptimo.
-
-Cota pesimista (estrategia voraz):
-    A cada trabajador, en orden, su tarea libre (y permitida) más barata.
-"""
 import numpy as np
 
 
@@ -161,3 +136,38 @@ if __name__ == '__main__':
     asignacion_backtracking(B9, None, True, False, True)
     print("Con cota y voraz:")
     asignacion_backtracking(B9, None, True, True, True)
+
+
+
+
+
+
+
+
+
+"""
+Práctica 3.2.5: Asignación de tareas (Vuelta atrás)
+
+Codificación de la solución:
+    Vector a donde a[i] es la tarea (desde 0) asignada al trabajador i.
+    El valor es el coste total. W (opcional): W[i][j] == 1 si el trabajador i puede
+    hacer la tarea j. Si no hay solución: (-1, None).
+
+Decisión en cada nivel i:
+    Qué tarea libre (y permitida) hace el trabajador i.
+
+Podas:
+    - Factibilidad: si un trabajador pendiente o una tarea libre se queda sin ninguna
+      opción, la cota optimista vale infinito y la rama se corta.
+    - Cota: coste actual + cota optimista >= mejor coste conocido.
+
+Cota optimista (se toma la mayor de dos cotas válidas):
+    - Por trabajadores: cada trabajador pendiente pagará como poco su tarea libre
+      más barata.
+    - Por tareas: cada tarea libre la hará algún trabajador pendiente, como poco
+      al mínimo coste.
+    Las dos permiten repetir elecciones, así que nunca superan el óptimo.
+
+Cota pesimista (estrategia voraz):
+    A cada trabajador, en orden, su tarea libre (y permitida) más barata.
+"""

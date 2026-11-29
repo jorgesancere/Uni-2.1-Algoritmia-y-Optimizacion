@@ -1,29 +1,4 @@
-"""
-Práctica 3.2.1: Cambio de monedas (Vuelta atrás)
 
-Codificación de la solución:
-    Vector de longitud k donde solucion[j] es cuántas monedas se usan del tipo
-    monedas[j] (en el mismo orden que la entrada). El valor es el nº total de
-    monedas. Si no existe solución, devuelve (-1, None).
-
-Decisión en cada nivel i:
-    Cuántas monedas del i-ésimo tipo se usan (los tipos van de mayor a menor valor).
-
-Podas:
-    - Factibilidad: si ya no quedan tipos de moneda y aún falta dinero, la rama no vale.
-    - Cota: si la cota optimista no mejora la mejor solución conocida, se corta la rama.
-
-Cota optimista:
-    Monedas usadas hasta ahora + mínimo de monedas para cubrir el dinero restante
-    suponiendo que todas valieran como la moneda más grande que queda disponible.
-    Nunca supera el óptimo, porque ninguna moneda real vale más que esa.
-
-Cota pesimista (estrategia voraz):
-    Ordenar las monedas de mayor a menor y coger todas las que quepan de cada tipo.
-    Si no consigue formar M, devuelve (-1, None).
-
-Versiones: básica (usar_cota=False, usar_voraz=False), con cota, y con voraz inicial.
-"""
 import math
 import numpy as np
 
@@ -66,7 +41,7 @@ def calcular_cota_optimista(C, i, M, sol):
     return monedas_usadas + math.ceil(M / mayor)
 
 
-def calcular_cota_pesimista(C, M):
+def calcular_cota_pesimista(C, M): #voraz
     """Voraz. Devuelve (nº de monedas, cantidades alineadas con C) o (-1, None)."""
     cantidades = [0] * len(C)
     restante = M
@@ -148,3 +123,31 @@ if __name__ == '__main__':
     monedas_backtracking([1, 5, 10, 25, 50], 137, True, False, True)
     print("Con cota y voraz:")
     monedas_backtracking([1, 5, 10, 25, 50], 137, True, True, True)
+
+
+"""
+Práctica 3.2.1: Cambio de monedas (Vuelta atrás)
+
+Codificación de la solución:
+    Vector de longitud k donde solucion[j] es cuántas monedas se usan del tipo
+    monedas[j] (en el mismo orden que la entrada). El valor es el nº total de
+    monedas. Si no existe solución, devuelve (-1, None).
+
+Decisión en cada nivel i:
+    Cuántas monedas del i-ésimo tipo se usan (los tipos van de mayor a menor valor).
+
+Podas:
+    - Factibilidad: si ya no quedan tipos de moneda y aún falta dinero, la rama no vale.
+    - Cota: si la cota optimista no mejora la mejor solución conocida, se corta la rama.
+
+Cota optimista:
+    Monedas usadas hasta ahora + mínimo de monedas para cubrir el dinero restante
+    suponiendo que todas valieran como la moneda más grande que queda disponible.
+    Nunca supera el óptimo, porque ninguna moneda real vale más que esa.
+
+Cota pesimista (estrategia voraz):
+    Ordenar las monedas de mayor a menor y coger todas las que quepan de cada tipo.
+    Si no consigue formar M, devuelve (-1, None).
+
+Versiones: básica (usar_cota=False, usar_voraz=False), con cota, y con voraz inicial.
+"""

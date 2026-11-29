@@ -1,28 +1,4 @@
-"""
-Práctica 3.2.6: Viajante de comercio (Vuelta atrás)
 
-Codificación de la solución:
-    Lista de vértices visitados, empezando y acabando en el 0.
-    El valor es el coste total. D[i][j] == -1 significa que no hay arista.
-    Si no hay ruta: (-1, None).
-
-Decisión en cada paso:
-    A qué ciudad no visitada (con arista desde la actual) se va.
-
-Podas:
-    - Factibilidad: una ciudad pendiente sin salida posible, o sin arista de vuelta
-      al 0, hace que la cota optimista valga infinito y la rama se corte.
-    - Cota: coste actual + cota optimista >= mejor coste conocido.
-
-Cota optimista:
-    Del tramo que falta salen exactamente una arista de la ciudad actual y una de
-    cada ciudad pendiente, y todas llegan a una pendiente o a la ciudad 0. Sumando
-    la salida más barata posible de cada una se obtiene una cota inferior.
-
-Cota pesimista (estrategia voraz):
-    Vecino más cercano: desde la ciudad actual, ir a la no visitada más cercana, y
-    al final volver a la 0. Si se atasca o no hay arista de vuelta, (-1, None).
-"""
 import numpy as np
 
 
@@ -160,3 +136,35 @@ if __name__ == '__main__':
     viajante_backtracking(D9, True, False, True)
     print("Con cota y voraz:")
     viajante_backtracking(D9, True, True, True)
+
+
+
+
+
+
+
+"""
+Práctica 3.2.6: Viajante de comercio (Vuelta atrás)
+
+Codificación de la solución:
+    Lista de vértices visitados, empezando y acabando en el 0.
+    El valor es el coste total. D[i][j] == -1 significa que no hay arista.
+    Si no hay ruta: (-1, None).
+
+Decisión en cada paso:
+    A qué ciudad no visitada (con arista desde la actual) se va.
+
+Podas:
+    - Factibilidad: una ciudad pendiente sin salida posible, o sin arista de vuelta
+      al 0, hace que la cota optimista valga infinito y la rama se corte.
+    - Cota: coste actual + cota optimista >= mejor coste conocido.
+
+Cota optimista:
+    Del tramo que falta salen exactamente una arista de la ciudad actual y una de
+    cada ciudad pendiente, y todas llegan a una pendiente o a la ciudad 0. Sumando
+    la salida más barata posible de cada una se obtiene una cota inferior.
+
+Cota pesimista (estrategia voraz):
+    Vecino más cercano: desde la ciudad actual, ir a la no visitada más cercana, y
+    al final volver a la 0. Si se atasca o no hay arista de vuelta, (-1, None).
+"""

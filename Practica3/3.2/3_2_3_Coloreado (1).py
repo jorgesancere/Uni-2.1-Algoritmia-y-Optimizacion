@@ -1,28 +1,4 @@
-"""
-Práctica 3.2.3: Coloreado de grafos (Vuelta atrás)
 
-Codificación de la solución:
-    Vector con el color (0, 1, 2...) de cada vértice, según el orden de la matriz de
-    adyacencia. El valor es el nº de colores usados. Grafo vacío: (0, []).
-    Siempre hay solución.
-
-Decisión en cada nivel v:
-    Color del vértice v, entre 0 y "usados" (usados = abrir un color nuevo). Limitar
-    así los colores evita explorar coloreados idénticos con los colores permutados.
-
-Podas:
-    - Factibilidad: un vértice no puede tomar el color de un vecino ya coloreado.
-    - Cota: si la cota optimista no mejora la mejor solución conocida, se corta la rama.
-
-Cota optimista:
-    El mayor entre los colores ya usados y el tamaño de una clique del grafo. Los
-    vértices de una clique son vecinos entre sí, así que necesitan colores distintos
-    y el óptimo nunca puede ser menor.
-
-Cota pesimista (estrategia voraz):
-    Recorrer los vértices en orden y dar a cada uno el primer color que no usen sus
-    vecinos ya coloreados.
-"""
 import numpy as np
 
 
@@ -158,3 +134,30 @@ if __name__ == '__main__':
     coloreado_backtracking(grande, True, False, True)
     print("Con cota y voraz:")
     coloreado_backtracking(grande, True, True, True)
+
+
+"""
+Práctica 3.2.3: Coloreado de grafos (Vuelta atrás)
+
+Codificación de la solución:
+    Vector con el color (0, 1, 2...) de cada vértice, según el orden de la matriz de
+    adyacencia. El valor es el nº de colores usados. Grafo vacío: (0, []).
+    Siempre hay solución.
+
+Decisión en cada nivel v:
+    Color del vértice v, entre 0 y "usados" (usados = abrir un color nuevo). Limitar
+    así los colores evita explorar coloreados idénticos con los colores permutados.
+
+Podas:
+    - Factibilidad: un vértice no puede tomar el color de un vecino ya coloreado.
+    - Cota: si la cota optimista no mejora la mejor solución conocida, se corta la rama.
+
+Cota optimista:
+    El mayor entre los colores ya usados y el tamaño de una clique del grafo. Los
+    vértices de una clique son vecinos entre sí, así que necesitan colores distintos
+    y el óptimo nunca puede ser menor.
+
+Cota pesimista (estrategia voraz):
+    Recorrer los vértices en orden y dar a cada uno el primer color que no usen sus
+    vecinos ya coloreados.
+"""
